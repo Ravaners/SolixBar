@@ -254,12 +254,12 @@ def render_startup():
     base = gradient((1600, 980), [(237, 247, 242, 255), (225, 239, 247, 255), (238, 232, 251, 255)])
     d = ImageDraw.Draw(base)
     text(d, (90, 76), "Neuer Startbildschirm", INK, F["h2"])
-    text(d, (92, 150), "Sofort sichtbar, bis SolixBar vollständig bereit ist.", MUTED, F["body"])
-    shadow(base, (515, 235, 1085, 875), radius=48, blur=40, alpha=70)
-    rounded(d, (515, 235, 1085, 875), 48, (20, 26, 28), (104, 118, 120), 3)
-    paste_launch_icon(base, (635, 300, 965, 630))
+    text(d, (92, 150), "Grösser und mindestens 2,5 Sekunden sichtbar.", MUTED, F["body"])
+    shadow(base, (440, 255, 1160, 875), radius=48, blur=40, alpha=70)
+    rounded(d, (440, 255, 1160, 875), 48, (20, 26, 28), (104, 118, 120), 3)
+    paste_launch_icon(base, (640, 300, 960, 620))
     text(d, (800, 682), "SOLIX Bar", (250, 250, 250), F["h2"], anchor="ma")
-    text(d, (800, 755), "Version 0.7.0", (219, 219, 219), F["small"], anchor="ma")
+    text(d, (800, 755), "Version 0.7.1", (219, 219, 219), F["small"], anchor="ma")
     d.arc((760, 800, 840, 880), start=25, end=300, fill=(102, 224, 255), width=8)
     save(base, "startup-shot.png")
 
@@ -351,7 +351,7 @@ def render_settings():
     text(d, (92, 148), "Menueleiste und abgedockte Leiste unabhaengig und direkt sortierbar.", MUTED, F["body"])
     shadow(base, (360, 230, 1240, 900), radius=34, blur=34)
     rounded(d, (360, 230, 1240, 900), 28, PANEL, (160, 170, 164), 3)
-    text(d, (410, 278), "SOLIX Bar 0.7.0", INK, F["h3"])
+    text(d, (410, 278), "SOLIX Bar 0.7.1", INK, F["h3"])
     tabs = ["Menueleiste", "Abgedockt", "Warnungen", "Datenquelle", "App", "Start"]
     xx = 405
     for index, label in enumerate(tabs):
@@ -395,7 +395,7 @@ def render_languages():
     text(d, (92, 142), "Alle Menues, Warnungen, Hilfen, Diagramme und Zeitangaben uebersetzt.", MUTED, F["body"])
     shadow(base, (300, 215, 1300, 1020), radius=34, blur=34)
     rounded(d, (300, 215, 1300, 1020), 28, PANEL, (160, 170, 164), 3)
-    text(d, (355, 260), "SOLIX Bar 0.7.0", INK, F["h3"])
+    text(d, (355, 260), "SOLIX Bar 0.7.1", INK, F["h3"])
     tabs = ["Menueleiste", "Abgedockt", "Warnungen", "Datenquelle", "App", "Start"]
     xx = 345
     for label in tabs:

@@ -4,7 +4,7 @@ import AppKit
 final class LaunchSplashWindowController: NSWindowController {
     init() {
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 360, height: 280),
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 420),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -85,10 +85,10 @@ private final class LaunchSplashView: NSView {
             surface.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
             surface.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -14),
 
-            icon.topAnchor.constraint(equalTo: surface.topAnchor, constant: 28),
+            icon.topAnchor.constraint(equalTo: surface.topAnchor, constant: 24),
             icon.centerXAnchor.constraint(equalTo: surface.centerXAnchor),
-            icon.widthAnchor.constraint(equalToConstant: 112),
-            icon.heightAnchor.constraint(equalToConstant: 112),
+            icon.widthAnchor.constraint(equalToConstant: 220),
+            icon.heightAnchor.constraint(equalToConstant: 220),
 
             title.topAnchor.constraint(equalTo: icon.bottomAnchor, constant: 14),
             title.leadingAnchor.constraint(equalTo: surface.leadingAnchor, constant: 20),

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.7.1 - 2026-08-29
+
+- DE: Das Startfenster wurde von 360 × 280 auf 500 × 420 Punkte vergroessert; das freigegebene Solar-, Haus- und Akku-Motiv erscheint jetzt mit 220 × 220 statt 112 × 112 Punkten.
+- EN: The startup window has been enlarged from 360 × 280 to 500 × 420 points; the approved solar, home, and battery artwork now appears at 220 × 220 instead of 112 × 112 points.
+- DE: Der Startbildschirm bleibt mindestens 2,5 statt 0,85 Sekunden sichtbar. Der weitere App-Start, Messwerte, Aktualisierung, Farben, Aufbau und Bedienablauf bleiben unveraendert.
+- EN: The startup screen remains visible for at least 2.5 instead of 0.85 seconds. The remaining app startup, readings, refresh behavior, colors, layout, and interaction flow remain unchanged.
+- DE: Dokumentation, Homepage, Startbild-Vorschau und Release-Pruefungen wurden fuer Version 0.7.1 aktualisiert.
+- EN: Documentation, homepage, startup preview, and release checks have been updated for version 0.7.1.
+
 ## 0.7.0 - 2026-08-29
 
 - DE: Der Dunkelmodus verwendet jetzt in Dashboard, Einstellungen, Warnungen, Vorschauen und Verlauf durchgehend adaptive Hochkontrastfarben. Texte, semantische Farben und Diagrammlinien erreichen auf den geprueften hellen und dunklen Flaechen mindestens 4,5:1 Kontrast.

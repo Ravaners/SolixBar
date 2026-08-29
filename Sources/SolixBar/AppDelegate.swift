@@ -22,9 +22,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppLogger.info("SolixBar \(AppVersion.display) started. Log: \(AppLogger.logURL.path)")
         statusController = StatusController()
         statusController?.start()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
             self?.launchSplash?.finish()
-            self?.launchSplash = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                self?.launchSplash = nil
+            }
         }
     }
 
