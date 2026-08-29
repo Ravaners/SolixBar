@@ -450,7 +450,7 @@ final class StatusController: NSObject {
             string: title,
             attributes: [
                 .font: NSFont.boldSystemFont(ofSize: 13),
-                .foregroundColor: NSColor.labelColor
+                .foregroundColor: ContrastPalette.primaryText
             ]
         )
         return item
@@ -464,7 +464,7 @@ final class StatusController: NSObject {
             string: title,
             attributes: [
                 .font: NSFont.systemFont(ofSize: 13, weight: .medium),
-                .foregroundColor: NSColor.labelColor
+                .foregroundColor: ContrastPalette.primaryText
             ]
         )
         item.image = coloredSymbol(symbol, color: color, accessibilityDescription: label)
@@ -490,7 +490,7 @@ final class StatusController: NSObject {
             string: AppVersion.display,
             attributes: [
                 .font: NSFont.systemFont(ofSize: 12, weight: .medium),
-                .foregroundColor: NSColor.secondaryLabelColor
+                .foregroundColor: ContrastPalette.secondaryText
             ]
         )
         return item
@@ -566,7 +566,7 @@ final class StatusController: NSObject {
             string: prefix + title,
             attributes: [
                 .font: NSFont.monospacedDigitSystemFont(ofSize: fontSize, weight: .medium),
-                .foregroundColor: NSColor.labelColor
+                .foregroundColor: ContrastPalette.primaryText
             ]
         )
     }
@@ -749,7 +749,7 @@ final class StatusController: NSObject {
                     symbol(for: metric, snapshot: snapshot),
                     color: (metric == .battery || style.showFlow)
                         ? color(for: metric, snapshot: snapshot)
-                        : .labelColor,
+                        : ContrastPalette.primaryText,
                     accessibilityDescription: metricTitle(metric)
                 ) {
                 result.append(imageAttachment(image, scale: scale))
@@ -769,11 +769,11 @@ final class StatusController: NSObject {
 
     private func appendFlowField(to result: NSMutableAttributedString, snapshot: SolixSnapshot, scale: Double, style: BarDisplayStyle) {
         if style.showLabels {
-            result.append(textAttachment("\(metricShortTitle(.flow)) ", color: .secondaryLabelColor, scale: scale))
+            result.append(textAttachment("\(metricShortTitle(.flow)) ", color: ContrastPalette.secondaryText, scale: scale))
         }
 
         guard style.showFlow else {
-            result.append(textAttachment("aus", color: .secondaryLabelColor, scale: scale))
+            result.append(textAttachment("aus", color: ContrastPalette.secondaryText, scale: scale))
             return
         }
 
@@ -791,7 +791,7 @@ final class StatusController: NSObject {
         }
 
         if !didAppend {
-            result.append(textAttachment("-", color: .secondaryLabelColor, scale: scale))
+            result.append(textAttachment("-", color: ContrastPalette.secondaryText, scale: scale))
         }
     }
 
@@ -864,7 +864,7 @@ final class StatusController: NSObject {
         return NSAttributedString(attachment: attachment)
     }
 
-    private func textAttachment(_ string: String, color: NSColor = .labelColor, weight: NSFont.Weight = .medium, scale: Double) -> NSAttributedString {
+    private func textAttachment(_ string: String, color: NSColor = ContrastPalette.primaryText, weight: NSFont.Weight = .medium, scale: Double) -> NSAttributedString {
         NSAttributedString(
             string: string,
             attributes: [
@@ -880,31 +880,31 @@ final class StatusController: NSObject {
 
     private func valueColor(for metric: BarMetric, snapshot: SolixSnapshot, showFlow: Bool) -> NSColor {
         if metric == .battery {
-            return snapshot.batteryPercent.map(batteryColor) ?? .secondaryLabelColor
+            return snapshot.batteryPercent.map(batteryColor) ?? ContrastPalette.secondaryText
         }
-        guard showFlow else { return .labelColor }
+        guard showFlow else { return ContrastPalette.primaryText }
         switch metric {
         case .solar:
-            return snapshot.solarWatts == nil ? .secondaryLabelColor : solarFlowColor
+            return snapshot.solarWatts == nil ? ContrastPalette.secondaryText : solarFlowColor
         case .home:
-            return snapshot.homeWatts == nil ? .secondaryLabelColor : homeConsumptionColor
+            return snapshot.homeWatts == nil ? ContrastPalette.secondaryText : homeConsumptionColor
         case .grid:
-            guard let watts = snapshot.gridWatts else { return .secondaryLabelColor }
+            guard let watts = snapshot.gridWatts else { return ContrastPalette.secondaryText }
             if watts > 0 { return gridImportColor }
             if watts < 0 { return gridExportColor }
-            return .secondaryLabelColor
+            return ContrastPalette.secondaryText
         case .batteryFlow:
-            guard let watts = snapshot.batteryWatts else { return .secondaryLabelColor }
+            guard let watts = snapshot.batteryWatts else { return ContrastPalette.secondaryText }
             if watts > 0 { return batteryChargingColor }
             if watts < 0 { return batteryDischargingColor }
-            return .secondaryLabelColor
+            return ContrastPalette.secondaryText
         default:
-            return .labelColor
+            return ContrastPalette.primaryText
         }
     }
 
     private func productionColor(_ watts: Int) -> NSColor {
-        if watts <= 0 { return .secondaryLabelColor }
+        if watts <= 0 { return ContrastPalette.secondaryText }
         return readableSolarColor(watts)
     }
 

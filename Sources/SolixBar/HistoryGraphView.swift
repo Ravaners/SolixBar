@@ -11,9 +11,9 @@ final class HistoryGraphView: NSView {
     private let animationStart = Date()
     var onClick: (() -> Void)?
 
-    private let batteryColor = NSColor(calibratedRed: 0.05, green: 0.70, blue: 0.35, alpha: 1)
-    private let solarColor = NSColor(calibratedRed: 1.00, green: 0.62, blue: 0.03, alpha: 1)
-    private let gridColor = NSColor(calibratedRed: 0.92, green: 0.10, blue: 0.16, alpha: 1)
+    private let batteryColor = ContrastPalette.graphBattery
+    private let solarColor = ContrastPalette.graphSolar
+    private let gridColor = ContrastPalette.graphGrid
 
     init(
         samples: [SolixHistorySample],
@@ -31,9 +31,8 @@ final class HistoryGraphView: NSView {
         super.init(frame: NSRect(origin: .zero, size: size))
         wantsLayer = true
         layer?.cornerRadius = 12
-        layer?.backgroundColor = graphBackground.cgColor
+        updateLayerColors()
         layer?.borderWidth = 1
-        layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.45).cgColor
         toolTip = LocalizedText.text(
             "Zeigt die aktivierten Werte im gewählten Zeitraum. Klick öffnet die große Ansicht.",
             "Shows the enabled values for the selected period. Click to open the large view."
@@ -47,6 +46,17 @@ final class HistoryGraphView: NSView {
 
     override func mouseDown(with event: NSEvent) {
         onClick?()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateLayerColors()
+        needsDisplay = true
+    }
+
+    private func updateLayerColors() {
+        layer?.backgroundColor = ContrastPalette.cgColor(graphBackground, for: effectiveAppearance)
+        layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.68), for: effectiveAppearance)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -136,7 +146,7 @@ final class HistoryGraphView: NSView {
             "\(LocalizedText.text("Verlauf", "History")) \(localizedRangeTitle(rangeTitle))",
             at: NSPoint(x: 16, y: bounds.maxY - 25),
             font: .boldSystemFont(ofSize: bounds.height < 180 ? 12 : 13),
-            color: .labelColor
+            color: ContrastPalette.primaryText
         )
     }
 
@@ -145,7 +155,7 @@ final class HistoryGraphView: NSView {
             LocalizedText.text("Noch nicht genug Messpunkte", "Not enough measurements yet"),
             at: NSPoint(x: 18, y: bounds.midY - 6),
             font: .systemFont(ofSize: 13, weight: .medium),
-            color: .secondaryLabelColor
+            color: ContrastPalette.secondaryText
         )
     }
 
@@ -165,7 +175,7 @@ final class HistoryGraphView: NSView {
                 "\(percent)%",
                 at: NSPoint(x: rect.minX - 50, y: y - 7),
                 font: .monospacedDigitSystemFont(ofSize: 10, weight: .medium),
-                color: .secondaryLabelColor
+                color: ContrastPalette.secondaryText
             )
 
             let watts = Int(round(Double(maxPower) * Double(index) / 4.0))
@@ -173,7 +183,7 @@ final class HistoryGraphView: NSView {
                 "\(watts)W",
                 at: NSPoint(x: rect.maxX + 10, y: y - 7),
                 font: .monospacedDigitSystemFont(ofSize: 10, weight: .medium),
-                color: .secondaryLabelColor
+                color: ContrastPalette.secondaryText
             )
         }
         gridLineColor.setStroke()
@@ -206,7 +216,7 @@ final class HistoryGraphView: NSView {
             let width = (text as NSString).size(withAttributes: [.font: font]).width
             let x = rect.minX + rect.width * CGFloat(progress)
             let clampedX = min(rect.maxX - width, max(rect.minX, x - width / 2))
-            drawText(text, at: NSPoint(x: clampedX, y: max(13, rect.minY - 28)), font: font, color: .secondaryLabelColor)
+            drawText(text, at: NSPoint(x: clampedX, y: max(13, rect.minY - 28)), font: font, color: ContrastPalette.secondaryText)
 
             let tick = NSBezierPath()
             tick.move(to: NSPoint(x: x, y: rect.minY))
@@ -438,10 +448,18 @@ final class HistoryGraphView: NSView {
     }
 
     private var gridLineColor: NSColor {
-        NSColor.separatorColor.withAlphaComponent(0.45)
+        NSColor(name: nil) { appearance in
+            ContrastPalette.isDark(appearance)
+                ? NSColor(calibratedWhite: 0.64, alpha: 0.62)
+                : NSColor.separatorColor.withAlphaComponent(0.45)
+        }
     }
 
     private var axisColor: NSColor {
-        NSColor.separatorColor.withAlphaComponent(0.8)
+        NSColor(name: nil) { appearance in
+            ContrastPalette.isDark(appearance)
+                ? NSColor(calibratedWhite: 0.78, alpha: 0.82)
+                : NSColor.separatorColor.withAlphaComponent(0.8)
+        }
     }
 }

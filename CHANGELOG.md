@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.7.0 - 2026-08-29
+
+- DE: Der Dunkelmodus verwendet jetzt in Dashboard, Einstellungen, Warnungen, Vorschauen und Verlauf durchgehend adaptive Hochkontrastfarben. Texte, semantische Farben und Diagrammlinien erreichen auf den geprueften hellen und dunklen Flaechen mindestens 4,5:1 Kontrast.
+- EN: Dark mode now uses adaptive high-contrast colors throughout the dashboard, settings, warnings, previews, and history views. Text, semantic colors, and graph lines reach at least 4.5:1 contrast on the tested light and dark surfaces.
+- DE: AppKit-Ebenen loesen dynamische Farben passend zur tatsaechlichen Fensterdarstellung auf und aktualisieren sich bei einem Wechsel des Erscheinungsbilds sofort. Messwerte, Farbbedeutungen, Reihenfolge und Bedienablauf bleiben unveraendert.
+- EN: AppKit layers now resolve dynamic colors against the window's actual appearance and update immediately when the appearance changes. Readings, color meanings, ordering, and interaction flow remain unchanged.
+- DE: Beim Start erscheint sofort ein neues SolixBar-Startfenster mit dem freigegebenen Solar-, Haus- und Akku-Motiv, Versionsanzeige und Ladeindikator, bis die Menueleisten-App bereit ist.
+- EN: A new SolixBar startup window now appears immediately with the approved solar, home, and battery artwork, version label, and progress indicator until the menu bar app is ready.
+- DE: Automatische Kontrastpruefungen, Paketpruefung, Homepage, Dokumentation und Screenshots wurden fuer Version 0.7.0 erweitert.
+- EN: Automated contrast checks, package verification, homepage, documentation, and screenshots have been expanded for version 0.7.0.
+
 ## 0.6.1 - 2026-08-10
 
 - DE: Die Homepage erklaert jetzt direkt bei der Sprachauswahl, dass Arabisch wegen der dafuer notwendigen und noch nicht geprueften Rechts-nach-links-Darstellung derzeit nicht enthalten ist.

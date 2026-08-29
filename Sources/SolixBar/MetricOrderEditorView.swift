@@ -38,7 +38,7 @@ final class MetricOrderEditorView: NSView {
         let result = NSMutableAttributedString()
         for (index, metric) in selectedMetrics.enumerated() {
             if index > 0 {
-                result.append(NSAttributedString(string: "   ", attributes: [.foregroundColor: NSColor.secondaryLabelColor]))
+                result.append(NSAttributedString(string: "   ", attributes: [.foregroundColor: ContrastPalette.secondaryText]))
             }
             result.append(NSAttributedString(
                 string: sampleText(for: metric),
@@ -61,7 +61,7 @@ final class MetricOrderEditorView: NSView {
         previewTitle.font = .boldSystemFont(ofSize: 12)
         previewLabel.wantsLayer = true
         previewLabel.layer?.cornerRadius = 8
-        previewLabel.layer?.backgroundColor = NSColor.controlBackgroundColor.withAlphaComponent(0.85).cgColor
+        updatePreviewBackground()
         previewLabel.drawsBackground = false
         previewLabel.lineBreakMode = .byTruncatingTail
         previewLabel.maximumNumberOfLines = 1
@@ -87,6 +87,23 @@ final class MetricOrderEditorView: NSView {
         ])
         rebuildRows()
         refreshPreview()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updatePreviewBackground()
+        refreshPreview()
+    }
+
+    private func updatePreviewBackground() {
+        let background = NSColor(name: nil) { appearance in
+            ContrastPalette.isDark(appearance)
+                ? NSColor(calibratedRed: 0.07, green: 0.09, blue: 0.10, alpha: 1)
+                : NSColor.controlBackgroundColor.withAlphaComponent(0.85)
+        }
+        previewLabel.layer?.backgroundColor = ContrastPalette.cgColor(background, for: effectiveAppearance)
+        previewLabel.layer?.borderWidth = 1
+        previewLabel.layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.66), for: effectiveAppearance)
     }
 
     private func rebuildRows() {
@@ -135,7 +152,7 @@ final class MetricOrderEditorView: NSView {
         let button = NSButton(title: "?", target: nil, action: nil)
         button.isBordered = false
         button.font = .systemFont(ofSize: 12, weight: .bold)
-        button.contentTintColor = .secondaryLabelColor
+        button.contentTintColor = ContrastPalette.secondaryText
         button.toolTip = tooltip
         button.setButtonType(.momentaryChange)
         button.widthAnchor.constraint(equalToConstant: 22).isActive = true
@@ -218,11 +235,11 @@ final class MetricOrderEditorView: NSView {
 
     private func sampleColor(for metric: BarMetric) -> NSColor {
         switch metric {
-        case .battery, .status: .systemGreen
-        case .solar, .today: .systemYellow
-        case .home, .grid: .systemBlue
-        case .batteryFlow, .flow: .systemOrange
-        case .total: .systemPurple
+        case .battery, .status: ContrastPalette.batteryHigh
+        case .solar, .today: ContrastPalette.solar
+        case .home, .grid: ContrastPalette.home
+        case .batteryFlow, .flow: ContrastPalette.discharging
+        case .total: ContrastPalette.yield
         }
     }
 }

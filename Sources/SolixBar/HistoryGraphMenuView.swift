@@ -18,9 +18,8 @@ final class HistoryGraphMenuView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 396, height: 282))
         wantsLayer = true
         layer?.cornerRadius = 14
-        layer?.backgroundColor = menuBackground.cgColor
+        updateLayerColors()
         layer?.borderWidth = 1
-        layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.6).cgColor
         buildView()
         reload()
     }
@@ -32,7 +31,7 @@ final class HistoryGraphMenuView: NSView {
     private func buildView() {
         let title = NSTextField(labelWithString: LocalizedText.text("Verlauf", "History"))
         title.font = .boldSystemFont(ofSize: 13)
-        title.textColor = .labelColor
+        title.textColor = ContrastPalette.primaryText
         title.toolTip = LocalizedText.text(
             "Zeigt den zeitlichen Verlauf von Akku, Solar und Netzbezug.",
             "Shows battery, solar, and grid import over time."
@@ -52,7 +51,7 @@ final class HistoryGraphMenuView: NSView {
         customDaysField.alignment = .center
         customDaysField.font = .monospacedDigitSystemFont(ofSize: 12, weight: .semibold)
         customDaysField.backgroundColor = fieldBackground
-        customDaysField.textColor = .labelColor
+        customDaysField.textColor = ContrastPalette.primaryText
         customDaysField.toolTip = LocalizedText.text("Anzahl der Tage für den individuellen Zeitraum.", "Number of days for the custom range.")
 
         let metricControls = graphMetricControls()
@@ -165,6 +164,18 @@ final class HistoryGraphMenuView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         menuBackground.setFill()
         bounds.fill()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateLayerColors()
+        customDaysField.backgroundColor = fieldBackground
+        needsDisplay = true
+    }
+
+    private func updateLayerColors() {
+        layer?.backgroundColor = ContrastPalette.cgColor(menuBackground, for: effectiveAppearance)
+        layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.72), for: effectiveAppearance)
     }
 
     private var menuBackground: NSColor {

@@ -29,6 +29,7 @@ if [ ! -x "$PYTHON_ROOT/bin/python3.12" ] || [ ! -d "$SITE_PACKAGES/anker_solix_
 fi
 
 python3 "$ROOT/scripts/localization_checks.py"
+python3 "$ROOT/scripts/contrast_checks.py"
 swift run -c release --disable-sandbox SolixBarCoreChecks
 swift build -c release --disable-sandbox --product SolixBar
 
@@ -42,6 +43,9 @@ if [ -f "$ROOT/Assets/SolixBar.icns" ]; then
 fi
 if [ -f "$ROOT/Assets/SolixBar.png" ]; then
   cp "$ROOT/Assets/SolixBar.png" "$RESOURCES/SolixBar.png"
+fi
+if [ -f "$ROOT/Assets/LaunchLogo.png" ]; then
+  cp "$ROOT/Assets/LaunchLogo.png" "$RESOURCES/LaunchLogo.png"
 fi
 cp "$ROOT/scripts/solix_snapshot.py" "$RESOURCES/solix_snapshot.py"
 cp -R "$PYTHON_ROOT" "$RESOURCES/python"

@@ -16,6 +16,7 @@ PLIST="$APP/Contents/Info.plist"
 
 test -f "$ARCHIVE"
 test -d "$APP"
+test -f "$APP/Contents/Resources/LaunchLogo.png"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")" = "$VERSION"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")" -ge 1
 codesign --verify --deep --strict --verbose=2 "$APP"
@@ -51,4 +52,5 @@ fi
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$APP/Contents/Resources/site-packages" \
   "$APP/Contents/Resources/python/bin/python3.12" -c 'import aiohttp, anker_solix_api'
 python3 "$ROOT/scripts/localization_checks.py"
+python3 "$ROOT/scripts/contrast_checks.py"
 echo "Verified SolixBar $VERSION release bundle."

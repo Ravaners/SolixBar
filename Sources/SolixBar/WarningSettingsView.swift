@@ -64,14 +64,14 @@ final class WarningSettingsView: NSView, NSTextFieldDelegate {
             "Solar-Einbruch vergleicht die aktuelle Leistung mit dem höchsten Wert der letzten 30 Minuten. Unter 100 W Ausgangsleistung wird kein Einbruch ausgelöst, damit nachts keine Warnung erscheint.",
             "Solar drop compares current output with the highest value from the last 30 minutes. No drop is triggered below a 100 W baseline, avoiding alerts at night."
         ))
-        solarHint.textColor = .secondaryLabelColor
+        solarHint.textColor = ContrastPalette.secondaryText
         solarHint.font = .systemFont(ofSize: 11)
 
         let notificationHint = NSTextField(wrappingLabelWithString: LocalizedText.text(
             "Beim Aktivieren fragt macOS einmal nach der Erlaubnis für Mitteilungen. Jede Warnung wird nur einmal gesendet und erst nach Normalisierung erneut aktiviert.",
             "When enabled, macOS asks once for notification permission. Each warning is sent once and is armed again only after the value returns to normal."
         ))
-        notificationHint.textColor = .secondaryLabelColor
+        notificationHint.textColor = ContrastPalette.secondaryText
 
         for view in [heading, rows, solarHint, notificationHint] {
             view.translatesAutoresizingMaskIntoConstraints = false
@@ -139,7 +139,7 @@ final class WarningSettingsView: NSView, NSTextFieldDelegate {
         let button = NSButton(title: "?", target: nil, action: nil)
         button.isBordered = false
         button.font = .systemFont(ofSize: 12, weight: .bold)
-        button.contentTintColor = .secondaryLabelColor
+        button.contentTintColor = ContrastPalette.secondaryText
         button.toolTip = warningTooltip(for: kind)
         button.setButtonType(.momentaryChange)
         button.widthAnchor.constraint(equalToConstant: 30).isActive = true
@@ -169,7 +169,7 @@ final class WarningSettingsView: NSView, NSTextFieldDelegate {
     private func header(_ text: String, width: CGFloat) -> NSTextField {
         let label = NSTextField(labelWithString: text)
         label.font = .boldSystemFont(ofSize: 11)
-        label.textColor = .secondaryLabelColor
+        label.textColor = ContrastPalette.secondaryText
         label.widthAnchor.constraint(equalToConstant: width).isActive = true
         return label
     }

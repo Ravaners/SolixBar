@@ -4,7 +4,7 @@ import QuartzCore
 final class AnimatedPanelView: NSView {
     var baseColor: NSColor = .controlBackgroundColor {
         didSet {
-            layer?.backgroundColor = baseColor.cgColor
+            updateLayerColors()
         }
     }
 
@@ -28,12 +28,24 @@ final class AnimatedPanelView: NSView {
         }
     }
 
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateLayerColors()
+        if window != nil {
+            startSoftAnimation()
+        }
+    }
+
+    private func updateLayerColors() {
+        layer?.backgroundColor = ContrastPalette.cgColor(baseColor, for: effectiveAppearance)
+    }
+
     private func startSoftAnimation() {
         guard let layer else { return }
-        layer.backgroundColor = baseColor.cgColor
+        layer.backgroundColor = ContrastPalette.cgColor(baseColor, for: effectiveAppearance)
         let animation = CABasicAnimation(keyPath: "backgroundColor")
-        animation.fromValue = baseColor.cgColor
-        animation.toValue = highlightColor.cgColor
+        animation.fromValue = ContrastPalette.cgColor(baseColor, for: effectiveAppearance)
+        animation.toValue = ContrastPalette.cgColor(highlightColor, for: effectiveAppearance)
         animation.duration = 3.8
         animation.autoreverses = true
         animation.repeatCount = .infinity

@@ -92,12 +92,12 @@ private final class DetachedDashboardPlaceholderView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
+        layer?.backgroundColor = ContrastPalette.cgColor(NSColor.windowBackgroundColor, for: effectiveAppearance)
 
         let label = NSTextField(wrappingLabelWithString: "Noch keine SOLIX-Daten geladen.")
         label.alignment = .center
         label.font = .systemFont(ofSize: 15, weight: .semibold)
-        label.textColor = .secondaryLabelColor
+        label.textColor = ContrastPalette.secondaryText
         label.translatesAutoresizingMaskIntoConstraints = false
         addSubview(label)
 

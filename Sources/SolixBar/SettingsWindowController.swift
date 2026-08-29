@@ -144,7 +144,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
         autostartButton.target = self
         autostartButton.action = #selector(toggleAutostart)
         autostartButton.toolTip = LocalizedText.text("Startet SolixBar automatisch nach dem Anmelden.", "Starts SolixBar automatically after login.")
-        autostartStatus.textColor = .secondaryLabelColor
+        autostartStatus.textColor = ContrastPalette.secondaryText
         autostartStatus.lineBreakMode = .byTruncatingMiddle
         showIconButton.toolTip = LocalizedText.text("Zeigt oder versteckt das SolixBar-Symbol in der Menüleiste.", "Shows or hides the SolixBar icon in the menu bar.")
         showLabelsButton.toolTip = LocalizedText.text("Zeigt kurze Namen wie Akku oder Solar vor den Zahlen.", "Shows short labels such as Battery or Solar before the values.")
@@ -327,7 +327,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
             "Schwelle und Mindestdauer lassen sich für jeden Eingang getrennt festlegen.",
             "Threshold and minimum duration can be configured separately for every input."
         ))
-        hint.textColor = .secondaryLabelColor
+        hint.textColor = ContrastPalette.secondaryText
         for view in [title, hint, warningSettingsView] {
             view.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(view)
@@ -350,14 +350,14 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
         let container = NSView()
         let title = sectionTitle(LocalizedText.text("Datenquelle", "Data Source"))
         let hint = NSTextField(wrappingLabelWithString: "Die gewählte Datenquelle muss ein JSON-Objekt mit Feldern wie batteryPercent, solarWatts, homeWatts und updatedAt liefern. Mindestintervall: 60 Sekunden.")
-        hint.textColor = .secondaryLabelColor
+        hint.textColor = ContrastPalette.secondaryText
 
         let rows = NSStackView()
         rows.orientation = .vertical
         rows.spacing = 12
 
         solixTitle.font = .boldSystemFont(ofSize: 13)
-        solixHint.textColor = .secondaryLabelColor
+        solixHint.textColor = ContrastPalette.secondaryText
 
         rows.addArrangedSubview(formRow(labelText: LocalizedText.text("Modus", "Mode"), control: modePopup))
         rows.addArrangedSubview(solixTitle)
@@ -408,7 +408,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
             "Aenderungen wirken sofort als Vorschau. Erst Speichern macht sie dauerhaft.",
             "Changes apply immediately as a preview. Press Save to keep them."
         ))
-        hint.textColor = .secondaryLabelColor
+        hint.textColor = ContrastPalette.secondaryText
 
         for view in [title, appearanceRow, languageRow, hint] {
             view.translatesAutoresizingMaskIntoConstraints = false
@@ -493,7 +493,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
 
     private func label(_ text: String) -> NSTextField {
         let label = NSTextField(labelWithString: text)
-        label.textColor = .secondaryLabelColor
+        label.textColor = ContrastPalette.secondaryText
         label.toolTip = labelTooltip(text)
         return label
     }
@@ -510,7 +510,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate, NSTe
         let button = NSButton(title: "?", target: nil, action: nil)
         button.isBordered = false
         button.font = .systemFont(ofSize: 12, weight: .bold)
-        button.contentTintColor = .secondaryLabelColor
+        button.contentTintColor = ContrastPalette.secondaryText
         button.toolTip = tooltip
         button.setButtonType(.momentaryChange)
         button.translatesAutoresizingMaskIntoConstraints = false

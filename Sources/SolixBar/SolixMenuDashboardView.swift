@@ -21,10 +21,10 @@ final class SolixMenuDashboardView: NSView {
         self.onOpenLarge = onOpenLarge
         super.init(frame: NSRect(x: 0, y: 0, width: 430, height: 622))
         wantsLayer = true
-        layer?.backgroundColor = backgroundColor.cgColor
+        layer?.backgroundColor = ContrastPalette.cgColor(backgroundColor, for: effectiveAppearance)
         layer?.cornerRadius = 16
         layer?.borderWidth = 1
-        layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.65).cgColor
+        layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.72), for: effectiveAppearance)
         buildView()
         startUpdatedTimer()
     }
@@ -41,12 +41,12 @@ final class SolixMenuDashboardView: NSView {
     private func buildView() {
         let title = NSTextField(labelWithString: snapshot.siteName)
         title.font = .boldSystemFont(ofSize: 18)
-        title.textColor = .labelColor
+        title.textColor = ContrastPalette.primaryText
         title.toolTip = LocalizedText.text("Name deiner SOLIX-Anlage.", "Name of your SOLIX system.")
 
         let updated = NSTextField(labelWithString: updatedText())
         updated.font = .systemFont(ofSize: 12, weight: .medium)
-        updated.textColor = .secondaryLabelColor
+        updated.textColor = ContrastPalette.secondaryText
         updated.toolTip = LocalizedText.text("Wann die Werte zuletzt aktualisiert wurden.", "When the values were last updated.")
         updatedLabel = updated
 
@@ -61,22 +61,22 @@ final class SolixMenuDashboardView: NSView {
         primaryRow.distribution = .fillEqually
 
         var detailRows = [
-            compactMetricRow(LocalizedText.text("Hauslast", "Home Load"), snapshot.homeWatts.map { "\($0) W" }, "house.fill", .systemBlue),
+            compactMetricRow(LocalizedText.text("Hauslast", "Home Load"), snapshot.homeWatts.map { "\($0) W" }, "house.fill", ContrastPalette.home),
             compactMetricRow(LocalizedText.text("Netzbezug", "Grid Import"), signedWatts(snapshot.gridWatts), "powerplug.fill", gridColor),
             compactMetricRow(LocalizedText.text("Akku-Fluss", "Battery Flow"), signedWatts(snapshot.batteryWatts), "bolt.fill", batteryFlowColor),
-            compactMetricRow(LocalizedText.text("Heutiger Ertrag", "Today's Yield"), snapshot.todayKWh.map { String(format: "%.2f kWh", $0) }, "chart.bar.fill", .systemPurple)
+            compactMetricRow(LocalizedText.text("Heutiger Ertrag", "Today's Yield"), snapshot.todayKWh.map { String(format: "%.2f kWh", $0) }, "chart.bar.fill", ContrastPalette.yield)
         ]
         if let totalKWh = snapshot.totalKWh {
-            detailRows.append(compactMetricRow(LocalizedText.text("Gesamtertrag", "Total Yield"), String(format: "%.1f kWh", totalKWh), "sum", .systemIndigo))
+            detailRows.append(compactMetricRow(LocalizedText.text("Gesamtertrag", "Total Yield"), String(format: "%.1f kWh", totalKWh), "sum", ContrastPalette.yield))
         }
         let details = NSStackView(views: detailRows)
         details.orientation = .vertical
         details.spacing = 8
         details.wantsLayer = true
         details.layer?.cornerRadius = 13
-        details.layer?.backgroundColor = panelColor.cgColor
+        details.layer?.backgroundColor = ContrastPalette.cgColor(panelColor, for: effectiveAppearance)
         details.layer?.borderWidth = 1
-        details.layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.45).cgColor
+        details.layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.62), for: effectiveAppearance)
 
         let graph = HistoryGraphMenuView(
             graphProvider: graphProvider,
@@ -126,6 +126,13 @@ final class SolixMenuDashboardView: NSView {
         }
     }
 
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        layer?.backgroundColor = ContrastPalette.cgColor(backgroundColor, for: effectiveAppearance)
+        layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.72), for: effectiveAppearance)
+        needsDisplay = true
+    }
+
     private func startUpdatedTimer() {
         updatedTimer?.invalidate()
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
@@ -166,12 +173,15 @@ final class SolixMenuDashboardView: NSView {
         panel.baseColor = panelBackground(for: color, strength: 0.18)
         panel.highlightColor = panelBackground(for: color, strength: 0.28)
         panel.layer?.borderWidth = 1
-        panel.layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.45).cgColor
+        panel.layer?.borderColor = ContrastPalette.cgColor(
+            NSColor.separatorColor.withAlphaComponent(0.45),
+            for: effectiveAppearance
+        )
 
         let iconPlate = iconPlate(symbol: symbol, color: color, size: 36, pointSize: 21)
         let titleLabel = NSTextField(labelWithString: title)
         titleLabel.font = .systemFont(ofSize: 15, weight: .bold)
-        titleLabel.textColor = .labelColor
+        titleLabel.textColor = ContrastPalette.primaryText
 
         let valueLabel = NSTextField(labelWithString: value ?? "-")
         valueLabel.font = .monospacedDigitSystemFont(ofSize: 23, weight: .bold)
@@ -210,10 +220,10 @@ final class SolixMenuDashboardView: NSView {
         let icon = iconPlate(symbol: symbol, color: color, size: 30, pointSize: 17)
         let titleLabel = NSTextField(labelWithString: title)
         titleLabel.font = .systemFont(ofSize: 14, weight: .semibold)
-        titleLabel.textColor = .labelColor
+        titleLabel.textColor = ContrastPalette.primaryText
         let valueLabel = NSTextField(labelWithString: value ?? "-")
         valueLabel.font = .monospacedDigitSystemFont(ofSize: 15, weight: .bold)
-        valueLabel.textColor = .labelColor
+        valueLabel.textColor = ContrastPalette.primaryText
         valueLabel.alignment = .right
 
         for view in [icon, titleLabel, valueLabel] {
@@ -248,11 +258,14 @@ final class SolixMenuDashboardView: NSView {
         view.baseColor = color.withAlphaComponent(0.18)
         view.highlightColor = color.withAlphaComponent(0.28)
         view.layer?.borderWidth = 1
-        view.layer?.borderColor = color.withAlphaComponent(0.5).cgColor
+        view.layer?.borderColor = ContrastPalette.cgColor(
+            color.withAlphaComponent(0.5),
+            for: effectiveAppearance
+        )
 
         let label = NSTextField(labelWithString: text)
         label.font = .systemFont(ofSize: 12, weight: .semibold)
-        label.textColor = .labelColor
+        label.textColor = ContrastPalette.primaryText
         label.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(label)
 
@@ -280,9 +293,9 @@ final class SolixMenuDashboardView: NSView {
         let plate = NSView()
         plate.wantsLayer = true
         plate.layer?.cornerRadius = size / 2
-        plate.layer?.backgroundColor = color.withAlphaComponent(0.18).cgColor
+        plate.layer?.backgroundColor = ContrastPalette.cgColor(color.withAlphaComponent(0.18), for: effectiveAppearance)
         plate.layer?.borderWidth = 1
-        plate.layer?.borderColor = color.withAlphaComponent(0.45).cgColor
+        plate.layer?.borderColor = ContrastPalette.cgColor(color.withAlphaComponent(0.58), for: effectiveAppearance)
 
         let image = NSImageView(image: coloredSymbol(symbol, color: color, pointSize: pointSize) ?? NSImage())
         image.translatesAutoresizingMaskIntoConstraints = false
@@ -366,34 +379,28 @@ final class SolixMenuDashboardView: NSView {
     }
 
     private var batteryColor: NSColor {
-        guard let percent = snapshot.batteryPercent else { return .systemGray }
+        guard let percent = snapshot.batteryPercent else { return ContrastPalette.secondaryText }
         if percent <= 20 {
-            return isDarkMode
-                ? NSColor(calibratedRed: 1.00, green: 0.42, blue: 0.46, alpha: 1)
-                : NSColor(calibratedRed: 0.69, green: 0.00, blue: 0.13, alpha: 1)
+            return ContrastPalette.batteryLow
         }
         if percent <= 60 {
-            return isDarkMode
-                ? NSColor(calibratedRed: 1.00, green: 0.85, blue: 0.30, alpha: 1)
-                : NSColor(calibratedRed: 0.54, green: 0.35, blue: 0.00, alpha: 1)
+            return ContrastPalette.batteryMedium
         }
-        return isDarkMode
-            ? NSColor(calibratedRed: 0.42, green: 1.00, blue: 0.58, alpha: 1)
-            : NSColor(calibratedRed: 0.00, green: 0.36, blue: 0.12, alpha: 1)
+        return ContrastPalette.batteryHigh
     }
 
     private var solarColor: NSColor {
-        NSColor(calibratedRed: 0.93, green: 0.66, blue: 0.08, alpha: 1)
+        ContrastPalette.solar
     }
 
     private var gridColor: NSColor {
-        guard let watts = snapshot.gridWatts else { return .systemGray }
-        return watts > 0 ? .systemBlue : .systemTeal
+        guard let watts = snapshot.gridWatts else { return ContrastPalette.secondaryText }
+        return watts > 0 ? ContrastPalette.gridImport : ContrastPalette.gridExport
     }
 
     private var batteryFlowColor: NSColor {
-        guard let watts = snapshot.batteryWatts else { return .systemGray }
-        return watts >= 0 ? .systemGreen : .systemOrange
+        guard let watts = snapshot.batteryWatts else { return ContrastPalette.secondaryText }
+        return watts >= 0 ? ContrastPalette.charging : ContrastPalette.discharging
     }
 
     private func panelBackground(for color: NSColor, strength: CGFloat) -> NSColor {
