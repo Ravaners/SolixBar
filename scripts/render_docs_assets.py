@@ -227,7 +227,7 @@ def render_dark_mode():
     base = gradient((1600, 980), [(10, 14, 17, 255), (18, 26, 28, 255), (20, 25, 39, 255)])
     d = ImageDraw.Draw(base)
     text(d, (90, 76), "Dunkelmodus · Dark mode", (250, 250, 250), F["h2"])
-    text(d, (92, 150), "Klare Texte und eindeutige Semantikfarben auf dunklen Flächen.", (219, 219, 219), F["body"])
+    text(d, (92, 150), "Klare Texte und eindeutige Semantikfarben auf dunklen Flächen.", (240, 240, 240), F["body"])
     shadow(base, (90, 250, 1510, 390), radius=34, blur=34, alpha=85)
     menu_bar(base, 90, 250, 1420, 140, dark=True)
     rounded(d, (300, 470, 1300, 870), 34, (20, 26, 28), (105, 119, 120), 3)
@@ -238,14 +238,14 @@ def render_dark_mode():
         ("Hauslast", "352 W", (102, 224, 255)),
         ("Netz", "86 W", (209, 166, 255)),
         ("Ertrag heute", "4,82 kWh", (214, 176, 255)),
-        ("Aktualisiert", "gerade eben", (219, 219, 219)),
+        ("Aktualisiert", "gerade eben", (240, 240, 240)),
     ]
     for index, (label, value, color) in enumerate(metrics):
         column = index % 3
         row = index // 3
         x = 350 + column * 300
         y = 620 + row * 125
-        text(d, (x, y), label, (219, 219, 219), F["small"])
+        text(d, (x, y), label, (240, 240, 240), F["small"])
         text(d, (x, y + 44), value, color, F["body_bold"])
     save(base, "dark-mode-shot.png")
 
@@ -254,13 +254,19 @@ def render_startup():
     base = gradient((1600, 980), [(237, 247, 242, 255), (225, 239, 247, 255), (238, 232, 251, 255)])
     d = ImageDraw.Draw(base)
     text(d, (90, 76), "Neuer Startbildschirm", INK, F["h2"])
-    text(d, (92, 150), "Grösser und mindestens 2,5 Sekunden sichtbar.", MUTED, F["body"])
+    text(d, (92, 150), "Gross, animiert und mindestens 7 Sekunden sichtbar.", MUTED, F["body"])
     shadow(base, (440, 255, 1160, 875), radius=48, blur=40, alpha=70)
     rounded(d, (440, 255, 1160, 875), 48, (20, 26, 28), (104, 118, 120), 3)
-    paste_launch_icon(base, (640, 300, 960, 620))
-    text(d, (800, 682), "SOLIX Bar", (250, 250, 250), F["h2"], anchor="ma")
-    text(d, (800, 755), "Version 0.7.1", (219, 219, 219), F["small"], anchor="ma")
-    d.arc((760, 800, 840, 880), start=25, end=300, fill=(102, 224, 255), width=8)
+    paste_launch_icon(base, (584, 280, 1016, 712))
+    glow = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((755, 535, 845, 625), fill=(199, 255, 62, 120))
+    base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
+    bolt = [(399, 471), (384, 513), (409, 514), (352, 583), (369, 534), (347, 533)]
+    d.polygon([(584 + x * 432 / 768, 280 + y * 432 / 768) for x, y in bolt], fill=(255, 250, 158, 255))
+    text(d, (800, 735), "SOLIX Bar", (250, 250, 250), F["h2"], anchor="ma")
+    text(d, (800, 793), "Version 0.7.2", (240, 240, 240), F["small"], anchor="ma")
+    d.arc((787, 836, 813, 862), start=25, end=300, fill=(225, 230, 232), width=3)
     save(base, "startup-shot.png")
 
 
@@ -351,7 +357,7 @@ def render_settings():
     text(d, (92, 148), "Menueleiste und abgedockte Leiste unabhaengig und direkt sortierbar.", MUTED, F["body"])
     shadow(base, (360, 230, 1240, 900), radius=34, blur=34)
     rounded(d, (360, 230, 1240, 900), 28, PANEL, (160, 170, 164), 3)
-    text(d, (410, 278), "SOLIX Bar 0.7.1", INK, F["h3"])
+    text(d, (410, 278), "SOLIX Bar 0.7.2", INK, F["h3"])
     tabs = ["Menueleiste", "Abgedockt", "Warnungen", "Datenquelle", "App", "Start"]
     xx = 405
     for index, label in enumerate(tabs):
@@ -395,7 +401,7 @@ def render_languages():
     text(d, (92, 142), "Alle Menues, Warnungen, Hilfen, Diagramme und Zeitangaben uebersetzt.", MUTED, F["body"])
     shadow(base, (300, 215, 1300, 1020), radius=34, blur=34)
     rounded(d, (300, 215, 1300, 1020), 28, PANEL, (160, 170, 164), 3)
-    text(d, (355, 260), "SOLIX Bar 0.7.1", INK, F["h3"])
+    text(d, (355, 260), "SOLIX Bar 0.7.2", INK, F["h3"])
     tabs = ["Menueleiste", "Abgedockt", "Warnungen", "Datenquelle", "App", "Start"]
     xx = 345
     for label in tabs:

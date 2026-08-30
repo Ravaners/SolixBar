@@ -36,7 +36,7 @@ LIGHT_COLORS = {
 
 DARK_COLORS = {
     "primary": (0.98, 0.98, 0.98),
-    "secondary": (0.86, 0.86, 0.86),
+    "secondary": (0.94, 0.94, 0.94),
     "batteryHigh": (0.42, 1.00, 0.58),
     "batteryMedium": (1.00, 0.85, 0.30),
     "batteryLow": (1.00, 0.42, 0.46),

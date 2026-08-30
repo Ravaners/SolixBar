@@ -8,7 +8,7 @@ enum ContrastPalette {
 
     static let secondaryText = adaptive(
         light: NSColor(calibratedWhite: 0.34, alpha: 1),
-        dark: NSColor(calibratedWhite: 0.86, alpha: 1)
+        dark: NSColor(calibratedWhite: 0.94, alpha: 1)
     )
 
     static let batteryHigh = adaptive(
@@ -72,6 +72,12 @@ enum ContrastPalette {
 
     static func isDark(_ appearance: NSAppearance) -> Bool {
         appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+    }
+
+    static func enhancingDark(_ original: NSColor, with brighter: NSColor) -> NSColor {
+        NSColor(name: nil) { appearance in
+            resolved(isDark(appearance) ? brighter : original, for: appearance)
+        }
     }
 
     static func resolved(_ color: NSColor, for appearance: NSAppearance) -> NSColor {

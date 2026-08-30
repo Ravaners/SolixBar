@@ -1,4 +1,5 @@
 import AppKit
+import QuartzCore
 
 @MainActor
 final class LaunchSplashWindowController: NSWindowController {
@@ -52,12 +53,17 @@ private final class LaunchSplashView: NSView {
 
         let icon = NSImageView()
         icon.imageScaling = .scaleProportionallyUpOrDown
+        icon.wantsLayer = true
+        icon.layer?.masksToBounds = false
         icon.image = Bundle.main.url(forResource: "LaunchLogo", withExtension: "png")
             .flatMap(NSImage.init(contentsOf:))
 
+        let lightning = LaunchLightningView()
+        lightning.wantsLayer = true
+
         let title = NSTextField(labelWithString: "SOLIX Bar")
         title.alignment = .center
-        title.font = .systemFont(ofSize: 26, weight: .bold)
+        title.font = .systemFont(ofSize: 24, weight: .bold)
         title.textColor = ContrastPalette.primaryText
 
         let version = NSTextField(labelWithString: AppVersion.display)
@@ -70,11 +76,12 @@ private final class LaunchSplashView: NSView {
         progress.controlSize = .small
         progress.startAnimation(nil)
 
-        for view in [surface, icon, title, version, progress] {
+        for view in [surface, icon, lightning, title, version, progress] {
             view.translatesAutoresizingMaskIntoConstraints = false
         }
         addSubview(surface)
         surface.addSubview(icon)
+        icon.addSubview(lightning)
         surface.addSubview(title)
         surface.addSubview(version)
         surface.addSubview(progress)
@@ -85,23 +92,29 @@ private final class LaunchSplashView: NSView {
             surface.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
             surface.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -14),
 
-            icon.topAnchor.constraint(equalTo: surface.topAnchor, constant: 24),
+            icon.topAnchor.constraint(equalTo: surface.topAnchor, constant: 10),
             icon.centerXAnchor.constraint(equalTo: surface.centerXAnchor),
-            icon.widthAnchor.constraint(equalToConstant: 220),
-            icon.heightAnchor.constraint(equalToConstant: 220),
+            icon.widthAnchor.constraint(equalToConstant: 300),
+            icon.heightAnchor.constraint(equalToConstant: 300),
 
-            title.topAnchor.constraint(equalTo: icon.bottomAnchor, constant: 14),
+            lightning.leadingAnchor.constraint(equalTo: icon.leadingAnchor),
+            lightning.trailingAnchor.constraint(equalTo: icon.trailingAnchor),
+            lightning.topAnchor.constraint(equalTo: icon.topAnchor),
+            lightning.bottomAnchor.constraint(equalTo: icon.bottomAnchor),
+
+            title.topAnchor.constraint(equalTo: icon.bottomAnchor, constant: 4),
             title.leadingAnchor.constraint(equalTo: surface.leadingAnchor, constant: 20),
             title.trailingAnchor.constraint(equalTo: surface.trailingAnchor, constant: -20),
 
-            version.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 4),
+            version.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 2),
             version.leadingAnchor.constraint(equalTo: title.leadingAnchor),
             version.trailingAnchor.constraint(equalTo: title.trailingAnchor),
 
-            progress.topAnchor.constraint(equalTo: version.bottomAnchor, constant: 15),
+            progress.topAnchor.constraint(equalTo: version.bottomAnchor, constant: 3),
             progress.centerXAnchor.constraint(equalTo: surface.centerXAnchor)
         ])
         updateSurfaceColors()
+        animateLogo(icon, lightning: lightning)
     }
 
     required init?(coder: NSCoder) {
@@ -121,5 +134,76 @@ private final class LaunchSplashView: NSView {
         }
         surface.layer?.backgroundColor = ContrastPalette.cgColor(background, for: effectiveAppearance)
         surface.layer?.borderColor = ContrastPalette.cgColor(NSColor.separatorColor.withAlphaComponent(0.72), for: effectiveAppearance)
+    }
+
+    private func animateLogo(_ icon: NSImageView, lightning: NSView) {
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
+        DispatchQueue.main.async { [weak icon] in
+            guard let layer = icon?.layer else { return }
+
+            let entrance = CASpringAnimation(keyPath: "transform.scale")
+            entrance.fromValue = 0.76
+            entrance.toValue = 1.0
+            entrance.mass = 1
+            entrance.stiffness = 150
+            entrance.damping = 14
+            entrance.initialVelocity = 0.4
+            entrance.duration = min(1.25, entrance.settlingDuration)
+            layer.add(entrance, forKey: "launchEntrance")
+
+            let pulse = CABasicAnimation(keyPath: "transform.scale")
+            pulse.fromValue = 1.0
+            pulse.toValue = 1.035
+            pulse.duration = 1.25
+            pulse.autoreverses = true
+            pulse.repeatCount = .greatestFiniteMagnitude
+            pulse.beginTime = CACurrentMediaTime() + entrance.duration
+            layer.add(pulse, forKey: "launchPulse")
+        }
+
+        DispatchQueue.main.async { [weak lightning] in
+            guard let layer = lightning?.layer else { return }
+
+            let glow = CABasicAnimation(keyPath: "opacity")
+            glow.fromValue = 0.48
+            glow.toValue = 1.0
+            glow.duration = 0.72
+            glow.autoreverses = true
+            glow.repeatCount = .greatestFiniteMagnitude
+            layer.add(glow, forKey: "energyGlow")
+
+        }
+    }
+}
+
+/// Traces the existing bolt in the approved 768-point artwork, so the glow
+/// stays aligned with the image throughout the shared entrance and pulse.
+private final class LaunchLightningView: NSView {
+    override var isFlipped: Bool { true }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        let points: [NSPoint] = [
+            .init(x: 399, y: 471), .init(x: 384, y: 513),
+            .init(x: 409, y: 514), .init(x: 352, y: 583),
+            .init(x: 369, y: 534), .init(x: 347, y: 533)
+        ]
+        let path = NSBezierPath()
+        for (index, point) in points.enumerated() {
+            let scaled = NSPoint(x: point.x * bounds.width / 768, y: point.y * bounds.height / 768)
+            if index == 0 { path.move(to: scaled) } else { path.line(to: scaled) }
+        }
+        path.close()
+        NSGraphicsContext.saveGraphicsState()
+        let glow = NSShadow()
+        glow.shadowColor = NSColor(calibratedRed: 0.75, green: 1, blue: 0.25, alpha: 0.95)
+        glow.shadowBlurRadius = 10
+        glow.shadowOffset = .zero
+        glow.set()
+        NSColor(calibratedRed: 1, green: 0.98, blue: 0.62, alpha: 1).setFill()
+        path.fill()
+        NSGraphicsContext.restoreGraphicsState()
     }
 }

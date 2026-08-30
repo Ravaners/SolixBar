@@ -450,7 +450,7 @@ final class HistoryGraphView: NSView {
     private var gridLineColor: NSColor {
         NSColor(name: nil) { appearance in
             ContrastPalette.isDark(appearance)
-                ? NSColor(calibratedWhite: 0.64, alpha: 0.62)
+                ? NSColor(calibratedWhite: 0.74, alpha: 0.78)
                 : NSColor.separatorColor.withAlphaComponent(0.45)
         }
     }
@@ -458,7 +458,7 @@ final class HistoryGraphView: NSView {
     private var axisColor: NSColor {
         NSColor(name: nil) { appearance in
             ContrastPalette.isDark(appearance)
-                ? NSColor(calibratedWhite: 0.78, alpha: 0.82)
+                ? NSColor(calibratedWhite: 0.90, alpha: 0.95)
                 : NSColor.separatorColor.withAlphaComponent(0.8)
         }
     }

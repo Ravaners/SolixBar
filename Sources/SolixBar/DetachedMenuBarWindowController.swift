@@ -356,7 +356,7 @@ private final class DetachedMenuBarView: NSView {
     private func readableDetachedText(_ attributedText: NSAttributedString) -> NSAttributedString {
         let result = NSMutableAttributedString(attributedString: attributedText)
         let brightText = NSColor.white
-        let mutedText = NSColor(calibratedWhite: 0.86, alpha: 1)
+        let mutedText = NSColor(calibratedWhite: 0.94, alpha: 1)
         let shadow = NSShadow()
         shadow.shadowColor = NSColor.black.withAlphaComponent(0.92)
         shadow.shadowBlurRadius = 3

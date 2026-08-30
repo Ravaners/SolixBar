@@ -64,7 +64,7 @@ final class LargeGraphWindowController: NSWindowController {
 
         let title = NSTextField(labelWithString: LocalizedText.text("Verlauf", "History"))
         title.font = .boldSystemFont(ofSize: 16)
-        title.textColor = .labelColor
+        title.textColor = ContrastPalette.enhancingDark(.labelColor, with: ContrastPalette.primaryText)
 
         segmented.target = self
         segmented.action = #selector(changeRange)

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.7.2 - 2026-08-30
+
+- DE: Das eigentliche Startmotiv wurde innerhalb des unveraenderten 500 × 420-Punkte-Fensters von 220 × 220 auf 300 × 300 Punkte vergroessert. Kompaktere Abstaende nutzen die vorhandene Flaeche fuer das Motiv statt fuer einen groesseren Rahmen.
+- EN: The actual startup artwork has been enlarged from 220 × 220 to 300 × 300 points inside the unchanged 500 × 420-point window. More compact spacing uses the existing area for the artwork rather than a larger frame.
+- DE: Das Motiv erscheint weich vergroessert und pulsiert dezent; ein eigener Blitz ueber dem Akku leuchtet und pulsiert. Bei aktivierter macOS-Einstellung „Bewegung reduzieren“ bleibt die Darstellung statisch.
+- EN: The artwork scales in smoothly and pulses gently; a dedicated bolt over the battery glows and pulses. The presentation remains static when macOS Reduce Motion is enabled.
+- DE: Der Startbildschirm bleibt mindestens 7 Sekunden sichtbar und blendet danach sauber aus.
+- EN: The startup screen remains visible for at least 7 seconds and then fades out cleanly.
+- DE: Sekundaertexte, Diagrammachsen und schwache Statusangaben sind im Dunkelmodus nochmals heller; helle Darstellung, Farbbedeutungen, Messwerte, Aufbau und Bedienung bleiben unveraendert.
+- EN: Secondary text, graph axes, and subdued status values are brighter again in dark mode; light mode, color meanings, readings, layout, and interaction remain unchanged.
+- DE: Dokumentation, Homepage, Dunkelmodus- und Startbild-Vorschauen sowie Release-Pruefungen wurden fuer Version 0.7.2 aktualisiert.
+- EN: Documentation, homepage, dark-mode and startup previews, and release checks have been updated for version 0.7.2.
+
 ## 0.7.1 - 2026-08-29
 
 - DE: Das Startfenster wurde von 360 × 280 auf 500 × 420 Punkte vergroessert; das freigegebene Solar-, Haus- und Akku-Motiv erscheint jetzt mit 220 × 220 statt 112 × 112 Punkten.

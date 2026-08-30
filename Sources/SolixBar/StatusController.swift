@@ -371,7 +371,7 @@ final class StatusController: NSObject {
 
         if let lastError {
             menu.addItem(NSMenuItem.separator())
-            menu.addItem(value(LocalizedText.text("Fehler", "Error"), lastError, symbol: "exclamationmark.triangle.fill", color: .systemRed))
+            menu.addItem(value(LocalizedText.text("Fehler", "Error"), lastError, symbol: "exclamationmark.triangle.fill", color: ContrastPalette.enhancingDark(.systemRed, with: ContrastPalette.batteryLow)))
         }
 
         menu.addItem(NSMenuItem.separator())
@@ -636,13 +636,13 @@ final class StatusController: NSObject {
         case .batteryFlow:
             batteryFlowColor(snapshot.batteryWatts)
         case .flow:
-            .systemGreen
+            ContrastPalette.enhancingDark(.systemGreen, with: ContrastPalette.charging)
         case .today:
-            .systemGreen
+            ContrastPalette.enhancingDark(.systemGreen, with: ContrastPalette.charging)
         case .total:
-            .systemPurple
+            ContrastPalette.enhancingDark(.systemPurple, with: ContrastPalette.yield)
         case .status:
-            .systemGreen
+            ContrastPalette.enhancingDark(.systemGreen, with: ContrastPalette.charging)
         }
     }
 
@@ -654,17 +654,17 @@ final class StatusController: NSObject {
     }
 
     private func batteryColor(_ percent: Int?) -> NSColor {
-        guard let percent else { return .systemGray }
+        guard let percent else { return ContrastPalette.enhancingDark(.systemGray, with: ContrastPalette.secondaryText) }
         if percent <= 20 { return batteryLowColor }
         if percent <= 60 { return batteryMediumColor }
         return batteryHighColor
     }
 
     private func gridColor(_ watts: Int?) -> NSColor {
-        guard let watts else { return .systemGray }
+        guard let watts else { return ContrastPalette.enhancingDark(.systemGray, with: ContrastPalette.secondaryText) }
         if watts > 0 { return gridImportColor }
         if watts < 0 { return gridExportColor }
-        return .systemGray
+        return ContrastPalette.enhancingDark(.systemGray, with: ContrastPalette.secondaryText)
     }
 
     private var solarColor: NSColor {
